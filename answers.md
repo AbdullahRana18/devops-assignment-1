@@ -1,3 +1,47 @@
+# Part 1: DevOps Concepts
+
+### Question 1: Problems in the Company Setup
+
+**1. Slow Releases:** Operations deploys software only once every three months. DevOps solves this problem by releasing small changes more frequently.
+
+**2. Poor Collaboration:** Developers and Operations blame each other when a release fails. DevOps brings both teams together to share responsibility and solve problems as one team.
+
+### Question 2: Eight Stages of DevOps Lifecycle
+
+1. Plan: GitHub Issues
+2. Code: Git
+3. Build: GitHub Actions
+4. Test: pytest
+5. Release: Docker
+6. Deploy: Kubernetes
+7. Operate: Ansible
+8. Monitor: Prometheus
+
+### Question 3: Five CALMS Pillars
+
+1. **Culture:** Developers and Operations work together as one team.
+2. **Automation:** Use automated tests to check code.
+3. **Lean:** Remove unnecessary steps from the workflow.
+4. **Measurement:** Measure deployment time and failures.
+5. **Sharing:** Share knowledge and documentation with the team.
+
+### Question 4: DORA Metrics and Three Ways
+
+**(a) Four DORA Metrics**
+
+**Speed Metrics:**
+1. Deployment Frequency
+2. Lead Time for Changes
+
+**Stability Metrics:**
+1. Change Failure Rate
+2. Mean Time to Restore (MTTR)
+
+**(b) Three Ways**
+
+1. An automated test that fails a push within minutes: **Feedback**
+2. A blameless review after an outage: **Continual Learning**
+3. Releasing small changes every day: **Flow**
 ## Part 2: Linux Command Line
 
 ### Task 1: Directory Creation
