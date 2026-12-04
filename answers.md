@@ -258,3 +258,76 @@ git push origin main
 The repository contains more than four commits, and the main branch is pushed to GitHub.
 
 Current branch: `main`
+# Part 5: Apache, Environment Variables and SSH
+
+### Task 1: Install and Manage Apache
+
+Installed Apache and checked its service status.
+
+Commands:
+
+```bash
+sudo apt install apache2
+sudo systemctl stop apache2
+sudo systemctl start apache2
+sudo systemctl enable apache2
+sudo systemctl is-enabled apache2
+sudo systemctl status apache2 --no-pager
+journalctl -u apache2 --since today --no-pager
+```
+
+Output:
+
+```text
+enabled
+Active: active (running)
+```
+
+Apache was successfully enabled and started. The journal showed Apache start messages.
+
+### Task 2: Environment Variables
+
+Set the environment variable in the terminal:
+
+```bash
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+```
+
+Output:
+
+```text
+staging
+```
+
+In a new terminal, the variable was empty because a temporary exported variable belongs to the current shell session and is not automatically available in a new terminal.
+
+### Task 3: SSH and SCP
+
+Started the SSH service and generated a separate SSH key for localhost.
+
+Commands:
+
+```bash
+sudo service ssh start
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_localhost
+ssh-copy-id -i ~/.ssh/id_ed25519_localhost.pub localhost
+ssh -i ~/.ssh/id_ed25519_localhost localhost
+scp -i ~/.ssh/id_ed25519_localhost ~/hello-from-abdullah.txt localhost:~/
+```
+
+SSH login output:
+
+```text
+Welcome to Ubuntu 26.04.1 LTS
+Last login: ...
+```
+
+The file was successfully copied to localhost using SCP.
+
+Explanation:
+
+SSH provides secure remote login. SCP securely transfers files. The private key must remain secret, while the public key can be shared and added to the remote user's authorized_keys file.
+
+The localhost machine was used for testing because the partner's machine was unavailable.
