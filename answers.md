@@ -506,3 +506,86 @@ Run a task every weekday (Monday to Friday) at 6:00 AM:
 
 Cron is a Linux scheduling service. It automatically executes commands at specified times. The five fields represent minute, hour, day of month
 , month, and day of week.
+
+# Part 4: Branching, Merge Conflicts and Pull Requests
+
+### Task 1: Branching and Fast-Forward Merge
+
+I created a branch named `add-notes` from main and made two commits on it. After switching back to main, I merged the branch and deleted it.
+
+Commands used:
+
+```bash
+git switch -c add-notes
+git add notes.md
+git commit -m "Add DevOps notes"
+git add notes.md
+git commit -m "Expand DevOps notes"
+git switch main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+```
+
+The merge was a fast-forward merge because main had not received any new commits since the `add-notes` branch was created. Git simply moved the main branch pointer forward.
+
+### Task 2: Merge Conflict
+
+I created two branches, `branch-a` and `branch-b`. Both branches changed the same line in `greeting.txt`, which caused a merge conflict.
+
+Conflict markers:
+
+```text
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+```
+
+I resolved the conflict by keeping both greetings:
+
+```text
+Hello from A
+Hello from B
+```
+
+I then committed the resolved file.
+
+```bash
+git add greeting.txt
+git commit -m "Resolve greeting merge conflict"
+git log --oneline --graph
+```
+
+Explanation:
+
+- `<<<<<<<` marks the beginning of the current branch's content.
+- `=======` separates the two versions.
+- `>>>>>>>` marks the end of the incoming branch's content.
+
+Git could not resolve the conflict automatically because both branches changed the same line differently.
+
+### Task 3: Pull Request
+
+I created a branch named `add-abdullah-tip`, added three DevOps tips in `tips/abdullah.md`, committed the file and pushed the branch.
+
+My Pull Request to my partner's repository:
+
+https://github.com/Muhammadsiddiqui07/DevOps_Assignment-01/pull/2
+
+Partner's Pull Request review: Pending. My partner needs to create a Pull Request before I can add two review comments, submit a review decision and merge it. I have not marked these steps as completed.
+
+### Task 4: GitHub Issue
+
+I created an issue in my own repository:
+
+Title: Add Part 6 notes
+
+Label: documentation
+
+Issue link:
+
+https://github.com/AbdullahRana18/devops-assignment-1/issues/1
+
+I pushed a commit containing `Closes #1` in its commit message to automatically close the issue.
