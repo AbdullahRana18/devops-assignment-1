@@ -1,3 +1,16 @@
+# DevOps Assignment 1
+
+**Student Name:** Abdullah Rana  
+**Roll Number:** 15341  
+**Section/Course:** DevOps Fall 2026  
+**Partner Name:** Muhammad Ahmed  
+**Partner Roll Number:** 15437  
+
+**GitHub Repository:** https://github.com/AbdullahRana18/devops-assignment-1
+
+**Pull Request:** https://github.com/Muhammadsiddiqui07/DevOps_Assignment-01/pull/2
+
+---
 # Part 1: DevOps Concepts
 
 ### Question 1: Problems in the Company Setup
