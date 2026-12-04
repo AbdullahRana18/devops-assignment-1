@@ -331,3 +331,178 @@ Explanation:
 SSH provides secure remote login. SCP securely transfers files. The private key must remain secret, while the public key can be shared and added to the remote user's authorized_keys file.
 
 The localhost machine was used for testing because the partner's machine was unavailable.
+# Part 6: Bash Scripts and Cron Jobs
+
+### Task 1: System Report Script
+
+Created `sys_report.sh` to display hostname, date, current username, and disk usage.
+
+Script:
+
+```bash
+#!/bin/bash
+
+host=$(hostname)
+today=$(date +"%Y-%m-%d")
+user=$(whoami)
+
+echo "Hostname: $host"
+echo "Date: $today"
+echo "Current User: $user"
+echo "Disk Usage:"
+df -h /
+```
+
+Command:
+
+```bash
+chmod +x sys_report.sh
+./sys_report.sh
+```
+
+Output:
+
+```text
+Hostname: ABDULLAH
+Date: 2026-12-05
+Current User: abdullah_rana
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  1.7G  955G   1% /
+```
+
+### Task 2: Linux Backup Script
+
+Created `backup_linux.sh` to compress the Linux assignment directory into a timestamped archive.
+
+Script:
+
+```bash
+#!/bin/bash
+
+src="$HOME/assignment/linux"
+backup="$HOME/assignment/backups"
+
+if [ ! -d "$src" ]; then
+    echo "Error: Source folder does not exist"
+    exit 1
+fi
+
+mkdir -p "$backup"
+timestamp=$(date +"%Y-%m-%d-%H%M")
+
+tar -czf "$backup/linux-$timestamp.tar.gz" -C "$HOME/assignment" linux
+
+echo "Backup created successfully"
+```
+
+Commands:
+
+```bash
+chmod +x backup_linux.sh
+./backup_linux.sh
+ls -lh ~/assignment/backups/
+tar -tzf ~/assignment/backups/linux-2026-12-05-0120.tar.gz
+```
+
+Output:
+
+```text
+Backup created successfully
+
+linux/
+linux/test.txt
+linux/run.sh
+linux/report.txt
+linux/data/
+linux/data/reports/
+linux/data/archive/
+linux/info.txt
+linux/server.log
+```
+
+The backup script checks whether the source directory exists, creates the backup directory, and generates a compressed timestamped archive.
+
+### Task 3: Website Status Check Script
+
+Created `site_check.sh` to check whether the local website is responding with HTTP status 200.
+
+Script:
+
+```bash
+#!/bin/bash
+
+code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$code" = "200" ]; then
+    echo "OK"
+else
+    echo "FAIL: $code"
+    exit 1
+fi
+```
+
+Command:
+
+```bash
+chmod +x site_check.sh
+./site_check.sh
+```
+
+Output:
+
+```text
+OK
+```
+
+When Apache was stopped, the script returned `FAIL: 000` and exit code 1.
+
+### Task 4: Cron Job Every Two Minutes
+
+Cron configuration:
+
+```bash
+*/2 * * * * /bin/bash /home/abdullah_rana/assignment/site_check.sh >> /home/abdullah_rana/assignment/cron.log 2>&1
+```
+
+Command to view cron jobs:
+
+```bash
+crontab -l
+```
+
+The job runs the website check every two minutes and appends its output to `cron.log`.
+
+Log output:
+
+```text
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+```
+
+### Task 5: Additional Cron Expressions
+
+Run a task every day at 2:30 PM:
+
+```text
+30 14 * * *
+```
+
+Run a task every weekday (Monday to Friday) at 6:00 AM:
+
+```text
+0 6 * * 1-5
+```
+
+### Explanation
+
+Cron is a Linux scheduling service. It automatically executes commands at specified times. The five fields represent minute, hour, day of month
+, month, and day of week.
