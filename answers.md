@@ -136,3 +136,125 @@ Results:
 Explanation:
 
 `sudo` runs a command with administrative privileges. The root user is the superuser with full system permissions.
+
+# Part 3: Git and GitHub
+
+### Task 1: Initialize Git Repository and Configure User
+
+Initialized the repository using `git init -b main` and configured my Git username and email.
+
+Commands:
+
+```bash
+git init -b main
+git config user.name "Abdullah Rana"
+git config user.email "the.abdullah.1829@gmail.com"
+git config user.name
+git config user.email
+```
+
+Output:
+
+```text
+Abdullah Rana
+the.abdullah.1829@gmail.com
+```
+
+### Task 2: Create Files and Configure .gitignore
+
+Created README.md, answers.md and .gitignore. The .gitignore file contains:
+
+```text
+*.log
+tmp/
+.env
+```
+
+Created server.log, tmp/ with a file inside, and .env to test ignored files.
+
+Command:
+
+```bash
+git status --short --ignored
+```
+
+Output:
+
+```text
+!! .env
+!! server.log
+!! tmp/
+```
+
+These files are ignored by Git and are not included in normal staging.
+
+Initial commit:
+
+```text
+c1dacda Initial project setup
+```
+
+### Task 3: Edit, Stage and Commit README
+
+Edited README.md and checked Git status.
+
+Commands:
+
+```bash
+echo "This repository contains my DevOps Assignment 1 work." >> README.md
+git status
+git add README.md
+git status
+git commit -m "Document Git workflow in README"
+git push origin main
+```
+
+Before staging, Git showed:
+
+```text
+Changes not staged for commit:
+        modified:   README.md
+```
+
+After staging, Git showed:
+
+```text
+Changes to be committed:
+        modified:   README.md
+```
+
+Commit result:
+
+```text
+[main 44ec109] Document Git workflow in README
+1 file changed, 1 insertion(+)
+```
+
+Explanation:
+
+- Working Directory: The file is edited here.
+- Staging Area: `git add` moves the changes here.
+- Repository: `git commit` saves the changes in Git history.
+
+### Task 4: Connect GitHub Remote and Push
+
+Added the GitHub repository as origin using SSH and pushed the main branch.
+
+Remote URL:
+
+```text
+origin  git@github-abdullah18:AbdullahRana18/devops-assignment-1.git (fetch)
+origin  git@github-abdullah18:AbdullahRana18/devops-assignment-1.git (push)
+```
+
+Commands:
+
+```bash
+git remote -v
+git log --oneline
+git push origin main
+```
+
+The repository contains more than four commits, and the main branch is pushed to GitHub.
+
+Current branch: `main`
